@@ -15,6 +15,15 @@
 	* common.c (cob_dump_symbols, dump_symbol_call): use cob_dump_protected
 	  to skip a faulting field
 
+2026-11-06  David Declerck <david.declerck@ocamlpro.com>
+
+	* common.c, coblocal.h (cob_param_low_byte): new, low byte of a
+	  native binary argument (big-endian)
+	* common.c (cob_sys_exit_proc, cob_sys_error_proc, cob_sys_x91,
+	  cob_sys_xf5): use it for numeric literal arguments
+	* fileio.c (cob_sys_read_file): likewise
+	* screenio.c (cob_sys_set_scr_size): likewise
+
 2026-11-05  David Declerck <david.declerck@ocamlpro.com>
 
 	* common.h, common.c, coblocal.h, exception.def, exception-io.def, numeric.c:

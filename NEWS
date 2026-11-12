@@ -247,6 +247,12 @@ Open Plans:
 ** New options -M, -MP, -MG, -MD and -MQ to output COPY dependencies
    to a file (see "Dependencies options" in the GnuCOBOL manual)
 
+** New dialect options call-literal-byteorder (native, big-endian) and
+   call-literal-size (dynamic, 32, 64) defining how numeric literals are
+   passed BY REFERENCE or BY CONTENT in CALL; all dialects use big-endian
+   and 32 bits (truncating, with -Wadditional warning), the previous
+   behavior with binary-byteorder: big-endian
+
 ** New option --gentable to build EBCDIC/ASCII translation tables,
    for use with -febcdic-table
 
