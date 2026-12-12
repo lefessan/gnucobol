@@ -1,4 +1,13 @@
 
+2026-12-12  Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
+
+	* config.def, cobc.h, config.c: new dialect option move-float-rounding
+	  (truncate, nearest-away-from-zero) for MOVE of a floating-point item
+	  to a fixed-point numeric item
+	* codegen.c (output_module_init_function): set
+	  module->flag_move_float_round
+
+
 2026-11-20  David Declerck <david.declerck@ocamlpro.com>
 	    Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
 

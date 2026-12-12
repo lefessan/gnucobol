@@ -882,6 +882,17 @@ cb_config_entry (char *buff, const char *fname, const int line)
 			}
 			break;
 
+		} else if (strcmp (name, "move-float-rounding") == 0) {
+			if (strcmp (val, "truncate") == 0) {
+				cb_move_float_rounding = CB_MOVE_FLOAT_TRUNCATE;
+			} else if (strcmp (val, "nearest-away-from-zero") == 0) {
+				cb_move_float_rounding = CB_MOVE_FLOAT_NEAREST_AWAY_FROM_ZERO;
+			} else {
+				invalid_value (fname, line, name, val, "truncate, nearest-away-from-zero", 0, 0);
+				return -1;
+			}
+			break;
+
 		} else if (strcmp (name, "defaultbyte") == 0) {
 			if (strcmp (val, "init") == 0) {
 				/* generate default initialization per INITIALIZE rules */

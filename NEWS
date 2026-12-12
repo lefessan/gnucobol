@@ -98,8 +98,11 @@ NEWS - user visible changes				-*- outline -*-
    target does not, then the behaviour is implementor defined; previous versions
    truncated so a MOVE to and back from floating-point was often off by 1 in the
    last digit;
-   we now follow IBM, so in those cases use an intermediate item and a final
-   COMPUTE no-float-dest = intermediate ROUNDED AWAY-FROM-ZERO
+   with the new dialect option move-float-rounding set to
+   nearest-away-from-zero (in the ibm and mvs dialects) we now follow IBM:
+   the value is rounded to the nearest as with COMPUTE ... ROUNDED MODE
+   NEAREST-AWAY-FROM-ZERO; with truncate (the other dialects, matching
+   Micro Focus) the extra digits are truncated as before
 
 * Changes that potentially affect recompilation of existing programs:
 

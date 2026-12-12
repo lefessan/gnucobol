@@ -1378,6 +1378,10 @@ typedef struct __cob_module {
 	const char		*paragraph_name;		/* name of current active pagagraph */
 	enum cob_statement	statement;		/* statement currently executed */
 
+	unsigned char		flag_move_float_round;	/* MOVE float to fixed-point */
+		#define COB_MOVE_FLOAT_TRUNCATE			0
+		#define COB_MOVE_FLOAT_NEAREST_AWAY_FROM_ZERO	1
+
 } cob_module;
 
 

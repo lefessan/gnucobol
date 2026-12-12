@@ -1,4 +1,13 @@
 
+2026-12-12  Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
+
+	* testsuite.src/run_misc.at: new test for move-float-rounding;
+	  FLOAT-SHORT / FLOAT-LONG w/o SIZE ERROR compiled with
+	  -fmove-float-rounding=nearest-away-from-zero, expecting the nearest
+	  value for the MOVE of -94945612.4995
+	* testsuite.src/configuration.at: new option move-float-rounding
+
+
 2026-11-23  Simon Sobisch <simonsobisch@gnu.org>
 
 	* perf_aggregate.sh: skip binary files, prefer awk over external bc binary

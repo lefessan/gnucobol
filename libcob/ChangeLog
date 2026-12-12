@@ -1,4 +1,14 @@
 
+2026-12-12  Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
+
+	* common.h (cob_module): new member flag_move_float_round
+	* move.c (cob_move_fp_to_fixed, cob_move): MOVE of a floating-point
+	  item to a fixed-point numeric item is rounded only with
+	  move-float-rounding: nearest-away-from-zero, otherwise truncated as
+	  before (Micro Focus); rounding is now NEAREST-AWAY-FROM-ZERO, as the
+	  comment of 2026-12-03 says and IBM does, instead of AWAY-FROM-ZERO
+
+
 2026-12-09  David Declerck <david.declerck@ocamlpro.com>
 
 	* termio.c (cob_settings_termio): do nothing before cob_init_termio,

@@ -770,6 +770,36 @@ cob_move_packed_to_display (cob_field *f1, cob_field *f2)
 
 /* Floating point */
 
+/* MOVE of a floating-point item to a numeric item that is not
+   floating-point, according to the dialect option move-float-rounding:
+   truncated (the extra digits are dropped; BINARY and COMP-5 receivers
+   follow the store options of the MOVE), or rounded to the nearest as
+   COMPUTE ... ROUNDED MODE NEAREST-AWAY-FROM-ZERO (as IBM does: COMP-2
+   -12.34 moved to S9(4) gives -12, not -13 as AWAY-FROM-ZERO would) */
+static void
+cob_move_fp_to_fixed (cob_field *src, cob_field *dst, const int opt)
+{
+	if (COB_MODULE_PTR->flag_move_float_round
+	    == COB_MOVE_FLOAT_NEAREST_AWAY_FROM_ZERO) {
+		cob_decimal_setget_fld (src, dst,
+			COB_STORE_ROUND | COB_STORE_NEAR_AWAY_FROM_ZERO);
+		return;
+	}
+	switch (COB_FIELD_TYPE (dst)) {
+	case COB_TYPE_NUMERIC_BINARY:
+	case COB_TYPE_NUMERIC_COMP5:
+		cob_decimal_setget_fld (src, dst, opt);
+		return;
+	case COB_TYPE_NUMERIC_PACKED:
+	case COB_TYPE_NUMERIC_DISPLAY:
+		cob_decimal_setget_fld (src, dst, 0);
+		return;
+	default:
+		cob_decimal_move_temp (src, dst);
+		return;
+	}
+}
+
 static void
 cob_move_fp_to_fp (cob_field *src, cob_field *dst)
 {
@@ -1928,25 +1958,10 @@ cob_move (cob_field *src, cob_field *dst)
 		case COB_TYPE_NUMERIC_FP_DEC128:
 			cob_decimal_setget_fld (src, dst, 0);
 			return;
-#if 1 /* CHECKME: should this be dialect specific, should default be move_temp? */
 		default:
-			/* note: MOVE flt TO num (at least per IBM) operates like
-			         COMPUTE ... ROUNDED NEAREST-AWAY-FROM-ZERO */
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
+			/* dialect option move-float-rounding */
+			cob_move_fp_to_fixed (src, dst, opt);
 			return;
-#else
-		case COB_TYPE_NUMERIC_BINARY:
-		case COB_TYPE_NUMERIC_COMP5:
-			cob_decimal_setget_fld (src, dst, opt);
-			return;
-		case COB_TYPE_NUMERIC_PACKED:
-		case COB_TYPE_NUMERIC_DISPLAY:
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
-			return;
-		default:
-			cob_decimal_move_temp (src, dst);
-			return;
-#endif
 		}
 
 	case COB_TYPE_NUMERIC_DOUBLE:
@@ -1965,25 +1980,10 @@ cob_move (cob_field *src, cob_field *dst)
 		case COB_TYPE_NUMERIC_FP_DEC128:
 			cob_decimal_setget_fld (src, dst, 0);
 			return;
-#if 1 /* CHECKME: should this be dialect specific, should default be move_temp? */
 		default:
-			/* note: MOVE flt TO num (at least per IBM) operates like
-			         COMPUTE ... ROUNDED NEAREST-AWAY-FROM-ZERO */
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
+			/* dialect option move-float-rounding */
+			cob_move_fp_to_fixed (src, dst, opt);
 			return;
-#else
-		case COB_TYPE_NUMERIC_BINARY:
-		case COB_TYPE_NUMERIC_COMP5:
-			cob_decimal_setget_fld (src, dst, opt);
-			return;
-		case COB_TYPE_NUMERIC_PACKED:
-		case COB_TYPE_NUMERIC_DISPLAY:
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
-			return;
-		default:
-			cob_decimal_move_temp (src, dst);
-			return;
-#endif
 		}
 
 	case COB_TYPE_NUMERIC_L_DOUBLE:
@@ -2002,25 +2002,10 @@ cob_move (cob_field *src, cob_field *dst)
 		case COB_TYPE_NUMERIC_FP_DEC128:
 			cob_decimal_setget_fld (src, dst, 0);
 			return;
-#if 1 /* CHECKME: should this be dialect specific, should default be move_temp? */
 		default:
-			/* note: MOVE flt TO num (at least per IBM) operates like
-			         COMPUTE ... ROUNDED NEAREST-AWAY-FROM-ZERO */
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
+			/* dialect option move-float-rounding */
+			cob_move_fp_to_fixed (src, dst, opt);
 			return;
-#else
-		case COB_TYPE_NUMERIC_BINARY:
-		case COB_TYPE_NUMERIC_COMP5:
-			cob_decimal_setget_fld (src, dst, opt);
-			return;
-		case COB_TYPE_NUMERIC_PACKED:
-		case COB_TYPE_NUMERIC_DISPLAY:
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
-			return;
-		default:
-			cob_decimal_move_temp (src, dst);
-			return;
-#endif
 		}
 
 	case COB_TYPE_NUMERIC_FP_BIN32:
@@ -2036,25 +2021,10 @@ cob_move (cob_field *src, cob_field *dst)
 			/* CHECKME: just convert to mpf and back? */
 			cob_decimal_setget_fld (src, dst, 0);
 			return;
-#if 1 /* CHECKME: should this be dialect specific, should default be move_temp? */
 		default:
-			/* note: MOVE flt TO num (at least per IBM) operates like
-			         COMPUTE ... ROUNDED NEAREST-AWAY-FROM-ZERO */
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
+			/* dialect option move-float-rounding */
+			cob_move_fp_to_fixed (src, dst, opt);
 			return;
-#else
-		case COB_TYPE_NUMERIC_BINARY:
-		case COB_TYPE_NUMERIC_COMP5:
-			cob_decimal_setget_fld (src, dst, opt);
-			return;
-		case COB_TYPE_NUMERIC_PACKED:
-		case COB_TYPE_NUMERIC_DISPLAY:
-			cob_decimal_setget_fld (src, dst, COB_STORE_ROUND | COB_STORE_AWAY_FROM_ZERO);
-			return;
-		default:
-			cob_decimal_move_temp (src, dst);
-			return;
-#endif
 		}
 
 	case COB_TYPE_NUMERIC_FP_DEC64:

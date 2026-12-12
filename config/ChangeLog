@@ -1,4 +1,10 @@
 
+2026-12-12  Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
+
+	* *.conf: new option move-float-rounding, nearest-away-from-zero in
+	  ibm-strict.conf and mvs-strict.conf, truncate in the others
+
+
 2026-11-17  Simon Sobisch <simonsobisch@gnu.org>
 
 	* runtime.cfg: document new "unsafe" runtime file handling (disabling

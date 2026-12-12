@@ -11751,6 +11751,8 @@ output_module_init_function (struct cb_program *prog)
 	}
 	output_line ("module__->flag_dump_ready = %u;", cb_flag_dump ? 1 : 0);
 	output_line ("module__->xml_mode = %u;", cb_xml_parse_xmlss);
+	output_line ("module__->flag_move_float_round = %d;",
+		cb_move_float_rounding);
 	output_line ("module__->module_stmt = 0;");
 	if (source_cache) {
 		output_line ("module__->module_sources = %ssource_files;",

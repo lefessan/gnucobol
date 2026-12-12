@@ -291,6 +291,13 @@ enum cb_sub_check {
 	CB_SUB_CHECK_RECORD	/* PENDING */
 };
 
+/* MOVE of a floating-point item to a fixed-point numeric item,
+   same values as COB_MOVE_FLOAT_* in libcob/common.h */
+enum cb_move_float_rounding {
+	CB_MOVE_FLOAT_TRUNCATE,
+	CB_MOVE_FLOAT_NEAREST_AWAY_FROM_ZERO
+};
+
 /* Generic text list structure */
 struct cb_text_list {
 	struct cb_text_list	*next;			/* next pointer */
