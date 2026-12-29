@@ -1,4 +1,10 @@
 
+2026-12-29  Fabrice Le Fessant <fabrice.le_fessant@ocamlpro.com>
+
+	* testsuite.src/used_binaries.at (signal handling SIGTERM in COBOL):
+	  wait for the killed program before checking its output, to fix
+	  random failures on loaded machines
+
 2026-11-23  Simon Sobisch <simonsobisch@gnu.org>
 
 	* perf_aggregate.sh: skip binary files, prefer awk over external bc binary
